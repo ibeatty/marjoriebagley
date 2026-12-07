@@ -14,7 +14,11 @@
       Setup steps for the one-time auth plumbing: see _SetupSveltia.md in the
       repo root. If Sveltia is ever abandoned, this script tag can be swapped
       for Decap CMS (it reads the same config.yml) — content is unaffected.
+
+      Pinned to major version 5 (Sveltia's own recommendation): minor and
+      security releases still arrive automatically; a breaking 6.0 can't
+      land unannounced. Bump the "^5" deliberately after reading 6.0's notes.
     -->
-    <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js" type="module"></script>
+    <script src="https://unpkg.com/@sveltia/cms@^5/dist/sveltia-cms.js" type="module"></script>
   </body>
 </html>

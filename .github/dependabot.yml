@@ -1,0 +1,25 @@
+# Dependabot: opens a PR when one of the GitHub Actions in .github/workflows/
+# has a new release. Actions are referenced by major tag (@v7 etc.), so in
+# practice this only fires for new MAJOR versions -- a few times a year at
+# most -- replacing the manual "check the pinned GitHub Actions" chore in
+# _MaintenanceChecklist.md. Review the release notes, merge on github.com.
+#
+# Deliberately NOT configured:
+# - bundler: Gemfile.lock is gitignored, so CI already resolves the newest
+#   jekyll 4.x / jekyll-seo-tag 2.x on every build (including the Monday
+#   cron) -- gem patches arrive automatically with no PR to merge.
+# - the Python scraper: it runs only on Ian's machine, and its one dependency
+#   (requests) floats to latest on every `uv run`.
+# - Sveltia CMS: loaded from unpkg as @^5 in admin/index.html, so minor and
+#   security releases are automatic; Dependabot can't see a <script> URL.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "CI"
