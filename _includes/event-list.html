@@ -11,8 +11,13 @@
     <time datetime="{{ event.date | date: '%Y-%m-%d' }}">{{ event.date | date: date_format }}</time>
     <div>
       <span class="event-title">
-        {%- if event.url -%}
-        <a href="{{ event.url }}">{{ event.title | escape }}</a>
+        {%- comment -%} Link only http(s) URLs: a typo'd or hostile
+          "javascript:" value from the CMS/scraper renders as plain text. {%- endcomment -%}
+        {%- comment -%} The field is `link`, not `url`: a collection
+          document's `url` is Jekyll's own (shadowing front matter). {%- endcomment -%}
+        {%- assign url_scheme = event.link | slice: 0, 8 | downcase -%}
+        {%- if url_scheme == "https://" or url_scheme contains "http://" -%}
+        <a href="{{ event.link | escape }}">{{ event.title | escape }}</a>
         {%- else -%}
         {{ event.title | escape }}
         {%- endif -%}

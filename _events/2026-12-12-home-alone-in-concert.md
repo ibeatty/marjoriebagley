@@ -3,7 +3,7 @@ title: "Home Alone in Concert"
 date: 2026-12-12
 series: GSO
 venue: Tanger Center, Greensboro NC
-url: https://greensborosymphony.org/event/home-alone-in-concert/
+link: https://greensborosymphony.org/event/home-alone-in-concert/
 ---
 
 Home Alone in Concert · Conner Gray Covington, conductor · Greensboro Symphony Orchestra · Chorus from Greensboro Day School prepared by Sonny Willis

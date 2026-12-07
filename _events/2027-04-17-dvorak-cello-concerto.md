@@ -3,7 +3,7 @@ title: "Dvorak Cello Concerto"
 date: 2027-04-17
 series: GSO Masterworks
 venue: Tanger Center, Greensboro NC
-url: https://greensborosymphony.org/event/dvorak-cello-concerto/
+link: https://greensborosymphony.org/event/dvorak-cello-concerto/
 ---
 
 Julian Schwarz, cello · Christopher Dragon, Music Director · Greensboro Symphony Orchestra · Debussy – Petite Suite · Kodaly – Dances of Galanta · Dvorak – Cello Concerto

@@ -3,7 +3,7 @@ title: "An Evening with Bernadette Peters"
 date: 2027-02-13
 series: GSO Pops
 venue: Tanger Center, Greensboro NC
-url: https://greensborosymphony.org/event/an-evening-with-bernadette-peters/
+link: https://greensborosymphony.org/event/an-evening-with-bernadette-peters/
 ---
 
 Bernadette Peters, Broadway Actress and Singer · Greensboro Symphony Orchestra

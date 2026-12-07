@@ -116,7 +116,7 @@ def known_urls():
     """Event URLs already present in _events/ front matter."""
     urls = set()
     for f in EVENTS_DIR.glob("*.md"):
-        m = re.search(r"^url:\s*(\S+)", f.read_text(encoding="utf-8"), re.M)
+        m = re.search(r"^(?:link|url):\s*(\S+)", f.read_text(encoding="utf-8"), re.M)
         if m:
             urls.add(m.group(1).rstrip("/"))
     return urls
@@ -161,7 +161,7 @@ def write_event(ev, blurb):
     lines.append(f"series: {ev['series']}")
     if ev["venue"]:
         lines.append(f"venue: {q(ev['venue'])}")
-    lines.append(f"url: {ev['url']}")
+    lines.append(f"link: {ev['url']}")
     lines.append("---")
     body = (blurb + "\n") if blurb else ""
     dest = EVENTS_DIR / f"{ev['date']}-{ev['slug']}.md"

@@ -3,7 +3,7 @@ title: "The Music of Hans Zimmer"
 date: 2027-03-27
 series: GSO Pops
 venue: Tanger Center, Greensboro NC
-url: https://greensborosymphony.org/event/the-music-of-hans-zimmer/
+link: https://greensborosymphony.org/event/the-music-of-hans-zimmer/
 ---
 
 Christopher Dragon, Music Director · Greensboro Symphony Orchestra

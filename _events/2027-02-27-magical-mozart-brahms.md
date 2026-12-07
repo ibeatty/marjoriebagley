@@ -3,7 +3,7 @@ title: "Price, Mozart & Brahms"
 date: 2027-02-27
 series: GSO Masterworks
 venue: Tanger Center, Greensboro NC
-url: https://greensborosymphony.org/event/magical-mozart-brahms/
+link: https://greensborosymphony.org/event/magical-mozart-brahms/
 ---
 
 Debra Reuter-Pivetta, flute · Christopher Dragon, Music Director · Greensboro Symphony Orchestra · Price – Dances of the Canebrakes · Mozart – Flute Concerto No. 1 · Brahms – Symphony No. 4

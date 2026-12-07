@@ -3,7 +3,7 @@ title: "Four Seasons Reimagined"
 date: 2026-11-07
 series: GSO Masterworks
 venue: Tanger Center, Greensboro NC
-url: https://greensborosymphony.org/event/four-seasons-reimagined/
+link: https://greensborosymphony.org/event/four-seasons-reimagined/
 ---
 
 Simone Porter, violin · Christopher Dragon, Music Director · Greensboro Symphony Orchestra · Handel – Arrival of the Queen of Sheba · Mozart – Symphony No. 25 · Richter – The Four Seasons Recomposed

@@ -42,7 +42,7 @@ date: 2026-05-02            # concert date, not publication date
 series: "GSO Masterworks"    # GSO Masterworks | GSO Pops | GSO | Chamber | UNCG | Other
 role: ""                     # optional: "Soloist", "Concertmaster", "Guest artist" — shown only when notable
 venue: ""                    # optional: "Tanger Center, Greensboro NC"
-url: "https://greensborosymphony.org/event/..."
+link: "https://greensborosymphony.org/event/..."  # NOT `url`: Jekyll reserves that on documents
 ---
 One- to three-sentence blurb. Body is optional.
 ```

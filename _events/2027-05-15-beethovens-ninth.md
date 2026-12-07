@@ -3,7 +3,7 @@ title: "Beethoven’s Ninth"
 date: 2027-05-15
 series: GSO Masterworks
 venue: Tanger Center, Greensboro NC
-url: https://greensborosymphony.org/event/beethovens-ninth/
+link: https://greensborosymphony.org/event/beethovens-ninth/
 ---
 
 Christopher Dragon, Music Director · Greensboro Symphony Orchestra · Choral Society of Greensboro
