@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A Jekyll static site — a professional website for violinist Marjorie Bagley (Professor of Violin at UNCG, Concertmaster of the Greensboro Symphony Orchestra). Ian Beatty (her husband) maintains it on her behalf. It builds and deploys to GitHub Pages via GitHub Actions. Live at https://ibeatty.github.io/marjoriebagley/.
 
-**See `_Workflows.md`** for the canonical "how do I do X" reference (add a concert, edit page text, recolor, add a page, check a deploy, etc.) — start there for any recurring task. **`_RedesignPlan.md`** has the active redesign plan: content model, IA, stack/CMS research findings, and the DreamHost-exit checklist. **`_DesignResearch.md`** holds the comparable-musician survey (conventions, staleness traps, the original five design directions). **`mockups/`** contains twelve self-contained homepage mockups for Marjorie's review — open `mockups/index.html` in a browser. **`_SetupSveltia.md`** has the CMS-auth setup steps (done; kept as reference). **`_SetupCloudflarePreview.md`** covers the Marjorie-preview branch/deployment (the `preview` branch exists; the Cloudflare Pages project itself is a one-time dashboard setup Ian still needs to do).
+**See `_Workflows.md`** for the canonical "how do I do X" reference (add a concert, edit page text, recolor, add a page, check a deploy, etc.) — start there for any recurring task. **`_RedesignPlan.md`** has the active redesign plan: content model, IA, stack/CMS research findings, and the DreamHost-exit checklist. **`_DesignResearch.md`** holds the comparable-musician survey (conventions, staleness traps, the original five design directions). **`mockups/`** contains twelve self-contained homepage mockups for Marjorie's review — open `mockups/index.html` in a browser. **`_SetupSveltia.md`** has the CMS-auth setup steps (done; kept as reference). **`_SecurityAudit.md`** (Dec 2026) has ranked security findings, Ian's account/settings checklist, and the step-by-step DreamHost cutover — read it before touching auth, CI permissions, DNS, or the cutover. **`_SetupCloudflarePreview.md`** covers the Marjorie-preview branch/deployment (the `preview` branch exists; the Cloudflare Pages project itself is a one-time dashboard setup Ian still needs to do).
 
 ## Project context & current goals
 
@@ -40,7 +40,10 @@ well-meaning change that adds maintenance surface or staleness.
   theme gems — ever again. Styles remain exactly ONE plain-CSS file;
   recoloring means editing the token block at the top of it, nothing else.
 - The public site currently ships zero JavaScript. Keep it that way absent a
-  strong, Ian-approved reason.
+  strong, Ian-approved reason. A `<meta>` Content-Security-Policy in
+  `_layouts/default.html` enforces this (`script-src 'none'`, self-only
+  resources); any new outside resource (an embed, a CDN) must be added there
+  deliberately or the browser silently blocks it.
 - Never add: a blog/news section, any widget that can render an empty state
   (evergreen prose fallbacks instead — the reasons are in
   `_DesignResearch.md`), a photography-dependent design element, per-project

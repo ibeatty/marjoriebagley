@@ -12,9 +12,12 @@ the full plan and `_SetupSveltia.md` for CMS setup steps.)*
 - [ ] Pick which 2026–27 GSO concerts M is playing and import them:
       `make scrape`, then `make scrape ARGS="--import …"` (incl. Dragon's
       Chamber dates — the chamber series is covered now)
-- [ ] Later, after design launch: DreamHost exit / domain cutover
-      (checklist in `_RedesignPlan.md`; hosting is safe to drop — no email
-      on the domain)
+- [ ] Security checklist from `_SecurityAudit.md` (2FA everywhere, repo
+      security toggles, verify domains on GitHub, switch Sveltia auth to a
+      GitHub App)
+- [ ] DreamHost exit / domain cutover — ASAP, it's also the biggest
+      security win (step list: `_SecurityAudit.md` → "Cutover readiness";
+      re-confirm no email on the domain first)
 
 ## Design
 

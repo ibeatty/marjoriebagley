@@ -121,6 +121,11 @@ Rejected: TinaCMS/Keystatic (Node/cloud mismatch), CloudCannon (~$55/mo), Prose.
 
 ### DreamHost exit / domain cutover (checklist)
 
+> **Superseded (Dec 2026):** the current, more complete step list (email,
+> domain verification, SPF/DMARC, `url:`, auth allowlist) is in
+> `_SecurityAudit.md` → "Cutover readiness". The notes below are kept for
+> background.
+
 Verified July 2026: marjoriebagley.com is a stale WordPress site (newest post Aug 2015) on DreamHost shared hosting; DreamHost is also the **registrar** (expires 2027-03-18, auto-renew must stay on); nameservers DreamHost. With a custom domain, the GitHub project site serves at the domain root — the `/marjoriebagley` baseurl issue disappears automatically (Actions `configure-pages` handles it).
 
 > ⚠️ **Before anything: MX records point to DreamHost — check whether any @marjoriebagley.com email address is in use.** "DNS Only" preserves email; full account closure would not.

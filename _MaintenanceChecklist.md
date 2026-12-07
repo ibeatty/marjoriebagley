@@ -14,9 +14,10 @@ infrastructure that no longer exists; git history has it if you ever need it.*
   (or the eventual marjoriebagley.com after the DreamHost cutover). Desktop
   and phone width both; check `/admin/` still loads to a sign-in screen.
 - [ ] **Skim Sveltia CMS's release notes** — https://github.com/sveltia/sveltia-cms/releases.
-  It's pre-1.0 and updates almost daily; the admin panel is loaded unpinned
-  (`admin/index.html`) so it always tracks latest, which is Sveltia's own
-  recommended practice, but a config-schema change is possible. If `/admin/`
+  It updates almost daily; the admin panel loads `@^5` (`admin/index.html`),
+  so minor and security releases arrive automatically but a breaking 6.0
+  won't. When a 6.0 ships, read its migration notes, then bump `^5` → `^6`.
+  A config-schema change is still possible within 5.x. If `/admin/`
   ever shows a config error, the message names the exact field to fix (this
   happened once already — a widget type was renamed; see git log for
   `admin/config.yml`).
@@ -31,7 +32,11 @@ infrastructure that no longer exists; git history has it if you ever need it.*
 - [ ] **Check Jekyll's changelog** — https://jekyllrb.com/news/. The Gemfile
   pins `~> 4.3`, which floats up through the 4.x line automatically; only a
   5.x release (not yet scheduled) would need a deliberate, tested migration.
-- [ ] **Check the pinned GitHub Actions** — `actions/checkout`,
+- [ ] **Merge Dependabot's GitHub Actions PRs** when they appear (monthly at
+  most; `.github/dependabot.yml`). They only fire for new major versions.
+  Skim the release notes, merge on github.com, check the next deploy is
+  green. This replaces the manual check below, kept for reference.
+- [ ] *(Manual fallback)* **Check the pinned GitHub Actions** — `actions/checkout`,
   `actions/configure-pages`, `actions/upload-pages-artifact`,
   `actions/deploy-pages` in the workflow file. Look at each one's releases
   page for its current major version; bumping is usually safe for a simple
@@ -39,12 +44,14 @@ infrastructure that no longer exists; git history has it if you ever need it.*
   (`ruby/setup-ruby` is intentionally left at `@v1` — the maintainers
   document that as a permanent floating tag, not a version to bump.)
 
-## One-time recommendation, not yet done
+## Security
 
-- [ ] **Enable Dependabot** — currently disabled for this repo (confirmed
-  Aug 2026). Repo Settings → Security → Dependabot → enable for GitHub
-  Actions (and Bundler, for the Gemfile). Free, and would have caught the
-  Ruby EOL issue automatically.
+- `.github/dependabot.yml` (Dec 2026) covers GitHub Actions version updates.
+  The one-time repo-settings toggles (Dependabot *alerts*, secret scanning,
+  push protection) and account 2FA are in Ian's checklist in
+  `_SecurityAudit.md`.
+- [ ] **Yearly:** re-run a security review against `_SecurityAudit.md`
+  (and once right after the marjoriebagley.com cutover).
 
 ## If the build fails
 
