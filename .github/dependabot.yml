@@ -8,7 +8,7 @@
 # - bundler: Gemfile.lock is gitignored, so CI already resolves the newest
 #   jekyll 4.x / jekyll-seo-tag 2.x on every build (including the Monday
 #   cron) -- gem patches arrive automatically with no PR to merge.
-# - the Python scraper: it runs only on Ian's machine, and its one dependency
+# - the Python scraper: it runs on Ian's machine and in gso-watch.yml, and its one dependency
 #   (requests) floats to latest on every `uv run`.
 # - Sveltia CMS: loaded from unpkg as @^5 in admin/index.html, so minor and
 #   security releases are automatic; Dependabot can't see a <script> URL.
