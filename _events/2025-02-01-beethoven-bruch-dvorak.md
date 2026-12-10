@@ -4,6 +4,7 @@ date: 2025-02-01
 series: GSO Masterworks
 venue: Tanger Center, Greensboro NC
 link: https://greensborosymphony.org/event/hina-khuong-huu-violin/
+published: true
 ---
 
 GSO's new Music Director Chris Dragon will conduct an evening of classical music. From the GSO website:

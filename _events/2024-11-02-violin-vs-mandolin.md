@@ -5,6 +5,7 @@ series: GSO Masterworks
 role: Soloist
 venue: Tanger Center, Greensboro NC
 link: https://greensborosymphony.org/event/chris-thile-mandolin/
+published: true
 ---
 
 What happens when a mandolin player challenges a violinist to a duel, when the violinist is impersonating a harmonica player? 🤔

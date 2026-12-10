@@ -31,6 +31,15 @@ collections:
     view_groups:
       - label: Series
         field: series
+    # New GSO concerts arrive from the weekly watcher (.github/workflows/
+    # gso-watch.yml) with published: false; this filter lists just those.
+    view_filters:
+      - label: Needs review (unpublished)
+        field: published
+        pattern: false
+      - label: Published
+        field: published
+        pattern: true
     fields:
       - name: title
         label: Title
@@ -76,6 +85,14 @@ collections:
         widget: markdown
         required: false
         hint: One to three sentences about the program and guests.
+      - name: published
+        label: Published
+        widget: boolean
+        default: true
+        hint: >-
+          Shown on the site only when ticked. New GSO concerts arrive unticked
+          for review — delete the ones Marjorie isn't playing (they won't be
+          suggested again), tick the rest.
 
   - name: pages
     label: Site Pages

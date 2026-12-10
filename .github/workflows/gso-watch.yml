@@ -1,0 +1,100 @@
+name: Watch GSO for new concerts
+
+# Weekly: asks the Greensboro Symphony's events API for upcoming concerts and
+# adds every one it has never seen before to _events/ as an UNPUBLISHED draft
+# (`published: false` -- Jekyll leaves those out of the site entirely). Then
+# it opens a GitHub issue (GitHub emails the repo's watchers) saying what's
+# waiting. Review happens in Sveltia at /admin/: filter "Needs review",
+# delete the ones Marjorie isn't playing, edit + tick "Published" on the
+# rest. Full how-to: "Review new GSO concerts" in _Workflows.md.
+#
+# Fails LOUDLY by design: if the GSO site errors, blocks us, returns no
+# events, or changes its data format, the run goes red AND opens (or comments
+# on) a "gso-watcher-broken" issue. No issue at all = nothing new.
+#
+# Memory: scripts/gso_seen.json lists every GSO event already proposed, so a
+# deleted draft is never re-proposed. Deleting that file makes the next run
+# re-seed it (records everything currently listed, drafts nothing).
+
+on:
+  schedule:
+    - cron: "23 12 * * 2"   # Tuesdays 12:23 UTC (07:23 Eastern)
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: gso-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write   # commit drafts + scripts/gso_seen.json to main
+      issues: write     # the review issue / the breakage issue
+      actions: write    # start sync-preview (a push made with this job's
+                        # token deliberately triggers no other workflows)
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPORT: ${{ runner.temp }}/gso-report.md
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      # GitHub handles to @-mention on review issues, e.g. "@ibeatty @someone".
+      # Watchers of the repo are emailed regardless; this is for anyone else.
+      NOTIFY: ""
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Check the GSO site
+        # pipx (preinstalled on GitHub's runners) reads the script's inline
+        # dependency block, same as `uv run` does locally.
+        run: |
+          pipx run scripts/scrape_gso_concerts.py --watch --report "$REPORT"
+          if [ -s "$REPORT" ]; then cat "$REPORT" >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Commit drafts to main
+        run: |
+          git add _events scripts/gso_seen.json
+          if git diff --cached --quiet; then echo "Nothing to commit."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "GSO watcher: add unpublished drafts / update seen-list"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh workflow run sync-preview.yml --ref main
+
+      - name: Open review issue
+        run: |
+          [ -s "$REPORT" ] || { echo "Nothing to report."; exit 0; }
+          gh label create gso-watcher --color 1d76db --force \
+            --description "Weekly GSO watcher: concerts to review"
+          {
+            cat "$REPORT"
+            echo
+            [ -n "$NOTIFY" ] && echo "$NOTIFY" && echo
+            echo "_Close this issue once reviewed. Run log: ${RUN_URL}_"
+          } > "$RUNNER_TEMP/body.md"
+          gh issue create --label gso-watcher --body-file "$RUNNER_TEMP/body.md" \
+            --title "GSO concerts to review ($(date -u +%Y-%m-%d))"
+
+      - name: Report breakage
+        if: failure()
+        run: |
+          gh label create gso-watcher-broken --color d73a4a --force \
+            --description "The weekly GSO watcher failed"
+          n=$(gh issue list --label gso-watcher-broken --state open \
+                --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then
+            gh issue comment "$n" --body "Failed again on $(date -u +%Y-%m-%d): ${RUN_URL}"
+          else
+            {
+              echo "The weekly check of the Greensboro Symphony site failed, so new concerts are NOT being picked up. The run log says why: ${RUN_URL}"
+              echo
+              echo "Common causes: the GSO site was down (the next weekly run will then succeed; close this issue once it does), its firewall started blocking GitHub's servers, or its events data changed format. See \"If it breaks\" in scripts/README.md."
+            } > "$RUNNER_TEMP/broken.md"
+            gh issue create --label gso-watcher-broken \
+              --title "GSO watcher is broken" --body-file "$RUNNER_TEMP/broken.md"
+          fi

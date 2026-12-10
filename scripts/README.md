@@ -23,6 +23,19 @@ make scrape ARGS="--import 1,3,5"    # import those numbers
 make scrape ARGS="--import all"      # import every new one
 ```
 
+### Unattended mode (`--watch`)
+
+`.github/workflows/gso-watch.yml` runs `--watch` weekly. It imports every
+GSO event it has never seen as an **unpublished draft** (`published: false`),
+records it in `scripts/gso_seen.json` so it's never proposed twice (that's
+what makes deleting a draft mean "not Marjorie's"), and writes a Markdown
+report of anything a human should look at — new drafts, GSO-side date/title
+changes, upcoming events GSO stopped listing — which the workflow turns into
+a GitHub issue. It exits non-zero (red run + "GSO watcher is broken" issue)
+on HTTP errors, non-JSON responses, missing fields, or zero events. If
+`gso_seen.json` is missing it seeds it from everything currently listed and
+drafts nothing. Human how-to: "Review new GSO concerts" in `_Workflows.md`.
+
 Already-imported concerts show a `[have]` marker (matched by event URL) and
 are never overwritten.
 
@@ -52,6 +65,9 @@ Review each new file in `_events/` (or in the Sveltia editor at `/admin/`):
 
 ### If it breaks
 
-If the API stops responding, the GSO likely changed WordPress plugins or
+The watcher reports the exact error in its run log. If the API stops responding, the GSO likely changed WordPress plugins or
 their firewall rules. Check `https://greensborosymphony.org/wp-json/tribe/events/v1/events`
-in a browser; adjust `API`/`HEADERS` in the script accordingly.
+in a browser; adjust `API`/`HEADERS` in the script accordingly. If it works
+in your browser but the watcher still fails, the GSO firewall is probably
+blocking GitHub's servers specifically — the fallback is running
+`--watch` on a schedule from your Mac instead (not set up; ask).

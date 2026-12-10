@@ -12,6 +12,11 @@ the full plan and `_SetupSveltia.md` for CMS setup steps.)*
 - [ ] Pick which 2026–27 GSO concerts M is playing and import them:
       `make scrape`, then `make scrape ARGS="--import …"` (incl. Dragon's
       Chamber dates — the chamber series is covered now)
+- [ ] GSO watcher (Dec 2026): run it once by hand (Actions → "Watch GSO
+      for new concerts" → Run workflow) to confirm GSO's firewall doesn't
+      block GitHub's servers. That first run only seeds
+      `scripts/gso_seen.json` and opens an issue listing GSO concerts that
+      aren't on the site — skim it for anything that should be.
 - [ ] Security checklist from `_SecurityAudit.md` (2FA everywhere, repo
       security toggles, verify domains on GitHub, switch Sveltia auth to a
       GitHub App)

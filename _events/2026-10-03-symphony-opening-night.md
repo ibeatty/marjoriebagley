@@ -4,6 +4,7 @@ date: 2026-10-03
 series: GSO Masterworks
 venue: Tanger Center, Greensboro NC
 link: https://greensborosymphony.org/event/symphony-opening-night/
+published: true
 ---
 
 Jeffrey Biegel, piano · Chelsea Tipton, Principal Guest Conductor · Greensboro Symphony Orchestra · Marquez – Danzón No. 9 · Boyer – Rhapsody in Red, White & Blue · Tchaikovsky – Symphony No. 4

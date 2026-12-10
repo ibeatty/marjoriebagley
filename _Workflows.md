@@ -20,7 +20,51 @@ One-shot build with no server (just to confirm nothing's broken):
 make build
 ```
 
-## Add a concert from the GSO's site
+## Review new GSO concerts (the weekly watcher)
+
+Nothing to start: every Tuesday morning `.github/workflows/gso-watch.yml`
+checks the GSO site. When GSO has listed concerts it hasn't seen before,
+it adds them to the site as **unpublished drafts** (`published: false` —
+Jekyll leaves those out of the build entirely, so nothing changes on the
+site) and opens a GitHub issue titled "GSO concerts to review", which
+GitHub emails you about. To review — from any browser, phone included:
+
+1. Open the editor (`/admin/`, link is in the issue) → **Concerts & Events**
+   → filter **Needs review (unpublished)**.
+2. Not Marjorie's concert? Select it (several at once is fine) and
+   **delete** it. The watcher remembers every concert it has ever proposed
+   (`scripts/gso_seen.json`), so a deleted one is never suggested again.
+3. Hers? Open it, adjust the wording for her site, set *Marjorie's role*
+   if she's featured, tick **Published**, Save. It's live in ~1–2 minutes.
+4. Close the issue.
+
+Drafts can sit unreviewed indefinitely; they're invisible until published.
+(Each Sveltia save is its own commit and site rebuild, so a 15-concert
+batch is 15 small commits. Harmless.)
+
+The same issue also lists, when it happens, **GSO-side changes to concerts
+it had already listed** (new date or title) and **concerts GSO stopped
+listing** before their date (cancelled?), flagging which ones are on
+Marjorie's site. It never edits those itself — fix them by hand in the
+editor.
+
+**If the watcher breaks** (GSO down, its firewall blocks GitHub's servers,
+its data format changes), the run fails with a red ✗ in the Actions tab and
+opens/comments on a **"GSO watcher is broken"** issue. A one-off failure is
+usually GSO being down: close the issue once a later run succeeds. Repeats
+mean the script needs a look — see "If it breaks" in `scripts/README.md`.
+Silence means nothing new, not breakage.
+
+Run it now instead of waiting: Actions tab → "Watch GSO for new concerts"
+→ Run workflow.
+
+**Heads-up — GitHub's 60-day rule:** in a public repo GitHub switches off
+scheduled workflows after 60 days with no commits, emailing a warning
+first. This affects the watcher *and* the Monday rebuild. Any commit
+(including a Sveltia save) resets the clock; if one does get switched off,
+re-enable it with one click in the Actions tab.
+
+## Add a concert from the GSO's site (by hand, from your Mac)
 
 ```bash
 make scrape                          # numbered list of upcoming GSO concerts
