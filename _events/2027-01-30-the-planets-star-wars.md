@@ -4,6 +4,7 @@ date: 2027-01-30
 series: GSO Masterworks
 venue: Tanger Center, Greensboro NC
 link: https://greensborosymphony.org/event/the-planets-star-wars/
+published: true
 ---
 
 Christopher Dragon, Music Director · Greensboro Symphony Orchestra · Williams – Star Wars Suite for Orchestra · Holst – The Planets

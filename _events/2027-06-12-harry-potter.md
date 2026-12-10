@@ -4,6 +4,7 @@ date: 2027-06-12
 series: GSO
 venue: Tanger Center, Greensboro NC
 link: https://greensborosymphony.org/event/harry-potter/
+published: true
 ---
 
 Greensboro Symphony Orchestra · Nicholas Hooper, Composer

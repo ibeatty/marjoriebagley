@@ -4,6 +4,7 @@ date: 2026-11-10
 series: GSO Pops
 venue: Tanger Center, Greensboro NC
 link: https://greensborosymphony.org/event/rick-steves-europe-a-symphonic-journey/
+published: true
 ---
 
 Rick Steves, Travel Writer, Author and Television Personality · Chelsea Tipton, Principal Guest Conductor · Greensboro Symphony Orchestra
