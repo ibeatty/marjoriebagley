@@ -36,6 +36,7 @@ program/description paragraphs as the event body (best effort; edit after).
 
 import argparse
 import html
+import json
 import re
 import sys
 from datetime import date
@@ -88,7 +89,13 @@ def fetch_events(start):
         data = resp.json()
         total_pages = data.get("total_pages", 1)
         for e in data.get("events", []):
-            slug = e["url"].rstrip("/").rsplit("/", 1)[-1]
+            # Everything from the API is untrusted input: it ends up in a
+            # filename, YAML front matter and site HTML. Keep the URL only if
+            # it's really a GSO page, and reduce the slug to safe characters.
+            if not e["url"].startswith(BASE + "/"):
+                sys.exit(f"Unexpected event URL from GSO API: {e['url']!r}")
+            slug = e["url"].rstrip("/").rsplit("/", 1)[-1].lower()
+            slug = re.sub(r"[^a-z0-9-]+", "-", slug).strip("-") or "event"
             venue = (e.get("venue") or {}).get("venue", "")
             events.append(
                 {
@@ -109,7 +116,7 @@ def known_urls():
     """Event URLs already present in _events/ front matter."""
     urls = set()
     for f in EVENTS_DIR.glob("*.md"):
-        m = re.search(r"^url:\s*(\S+)", f.read_text(encoding="utf-8"), re.M)
+        m = re.search(r"^(?:link|url):\s*(\S+)", f.read_text(encoding="utf-8"), re.M)
         if m:
             urls.add(m.group(1).rstrip("/"))
     return urls
@@ -132,6 +139,9 @@ def extract_blurb(event_url):
         text = " · ".join(
             line.strip() for line in text.splitlines() if line.strip()
         )
+        # The text becomes Markdown that Jekyll renders as-is: neutralize
+        # tags and Liquid tags (renders identically; ordinary text is untouched).
+        text = text.replace("<", "&lt;").replace("{", "&#123;")
         # Skip navigation menus and boilerplate that WordPress wraps in <p>.
         if len(text) < 40 or "View All Concerts" in text:
             continue
@@ -143,12 +153,15 @@ def extract_blurb(event_url):
 
 def write_event(ev, blurb):
     lines = ["---"]
-    lines.append(f'title: "{ev["title"]}"')
+    # json.dumps gives a correctly escaped YAML double-quoted string, so a
+    # title containing a quote or colon can't break the front matter.
+    q = lambda v: json.dumps(v, ensure_ascii=False)
+    lines.append(f"title: {q(ev['title'])}")
     lines.append(f"date: {ev['date']}")
     lines.append(f"series: {ev['series']}")
     if ev["venue"]:
-        lines.append(f"venue: {ev['venue']}")
-    lines.append(f"url: {ev['url']}")
+        lines.append(f"venue: {q(ev['venue'])}")
+    lines.append(f"link: {ev['url']}")
     lines.append("---")
     body = (blurb + "\n") if blurb else ""
     dest = EVENTS_DIR / f"{ev['date']}-{ev['slug']}.md"

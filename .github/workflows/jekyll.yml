@@ -10,10 +10,9 @@ on:
   schedule:
     - cron: "17 8 * * 1"
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+# Least privilege: nothing at the workflow level; each job asks only for what
+# it needs. Only the deploy job (which runs no repo code) can publish.
+permissions: {}
 
 concurrency:
   group: "pages"
@@ -22,9 +21,14 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read      # configure-pages looks up the site's base path
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false   # build never pushes; don't leave a token in .git/config
 
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
@@ -45,6 +49,9 @@ jobs:
         uses: actions/upload-pages-artifact@v5
 
   deploy:
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

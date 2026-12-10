@@ -42,7 +42,7 @@ date: 2026-05-02            # concert date, not publication date
 series: "GSO Masterworks"    # GSO Masterworks | GSO Pops | GSO | Chamber | UNCG | Other
 role: ""                     # optional: "Soloist", "Concertmaster", "Guest artist" — shown only when notable
 venue: ""                    # optional: "Tanger Center, Greensboro NC"
-url: "https://greensborosymphony.org/event/..."
+link: "https://greensborosymphony.org/event/..."  # NOT `url`: Jekyll reserves that on documents
 ---
 One- to three-sentence blurb. Body is optional.
 ```
@@ -120,6 +120,11 @@ All git-backed CMSes store content as plain files in-repo — the CMS is a swapp
 Rejected: TinaCMS/Keystatic (Node/cloud mismatch), CloudCannon (~$55/mo), Prose.io (dead), raw GitHub YAML editing (build-breaking for non-technical editors). Prereq for any option: Marjorie needs a GitHub account with repo access (already on `_TODO.md`).
 
 ### DreamHost exit / domain cutover (checklist)
+
+> **Superseded (Dec 2026):** the current, more complete step list (email,
+> domain verification, SPF/DMARC, `url:`, auth allowlist) is in
+> `_SecurityAudit.md` → "Cutover readiness". The notes below are kept for
+> background.
 
 Verified July 2026: marjoriebagley.com is a stale WordPress site (newest post Aug 2015) on DreamHost shared hosting; DreamHost is also the **registrar** (expires 2027-03-18, auto-renew must stay on); nameservers DreamHost. With a custom domain, the GitHub project site serves at the domain root — the `/marjoriebagley` baseurl issue disappears automatically (Actions `configure-pages` handles it).
 

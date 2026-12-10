@@ -17,7 +17,7 @@ plugins:
   - jekyll-seo-tag
 
 # Concert events live in _events/ as one file per event (see _RedesignPlan.md).
-# Each has front matter: title, date (concert date), series, role?, venue?, url?
+# Each has front matter: title, date (concert date), series, role?, venue?, link?
 # and an optional blurb as the body. Templates split upcoming/past on the date,
 # so old events age out automatically at build time; a weekly scheduled build
 # in .github/workflows/jekyll.yml keeps that split fresh between pushes.

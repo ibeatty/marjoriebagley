@@ -102,7 +102,7 @@ either:
   series: UNCG            # GSO Masterworks | GSO Pops | GSO Chamber | GSO | Chamber music | UNCG | Other
   role: Soloist            # optional — omit for ordinary concertmaster duty
   venue: Tanger Center, Greensboro NC   # optional
-  url: https://example.com/tickets      # optional
+  link: https://example.com/tickets     # optional
   ---
   Optional short blurb about the program.
   ```

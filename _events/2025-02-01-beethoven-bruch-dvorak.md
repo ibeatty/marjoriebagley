@@ -3,7 +3,7 @@ title: "Beethoven, Bruch, and Dvořák with violin soloist Hina Khuong-Huu"
 date: 2025-02-01
 series: GSO Masterworks
 venue: Tanger Center, Greensboro NC
-url: https://greensborosymphony.org/event/hina-khuong-huu-violin/
+link: https://greensborosymphony.org/event/hina-khuong-huu-violin/
 ---
 
 GSO's new Music Director Chris Dragon will conduct an evening of classical music. From the GSO website:
